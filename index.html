@@ -556,6 +556,9 @@ sel.onchange=()=>{if(!sel.value){$("#subjres").innerHTML="";return}
   $("#subjres").innerHTML=`<div class="dh" style="margin:0"><span class="ic">${DEP[n].i}</span><div><h3>${s[0]}</h3><p>${n} Department${s[1]?" · "+T[s[1]]:""}. ${s[2]}</p></div></div>`+lk(s[1],s[0])+`<p class="note">Links open in a new tab. Materials come from search results and the AI tools, so please check them against your syllabus.</p>`};
 const FT=[["Admission application","f-admission"],["Parent request","f-request"],["Feedback","f-feedback"]];
 tabs($("#ftabs2"),FT.map(x=>x[0]),n=>{FT.forEach(x=>{$("#"+x[1]).hidden=x[0]!=n})});
+// Where forms are sent. "formsubmit" works on GitHub Pages and any host (emails each form to FORM_EMAIL).
+// Use "netlify" only if the site is hosted on Netlify.
+const FORM_BACKEND="formsubmit",FORM_EMAIL="mbulowilliams04@gmail.com";
 const OKX=/\.(pdf|jpe?g|png|doc|docx)$/i,MB=1048576;
 function chkZ(z,max){const i=z.querySelector("input"),e=z.querySelector(".err"),fl=i.files[0];let m="";
  if(!fl){if(i.required)m="This document is required. Please attach it."}
@@ -570,9 +573,21 @@ document.querySelectorAll("form.nf").forEach(f=>{const max=+f.dataset.max||2;
   if(bad){r.textContent="⚠️ Please fix the highlighted documents and submit again.";bad.scrollIntoView({behavior:"smooth",block:"center"});return}
   if(tot>7.5*MB){r.textContent="⚠️ The attachments are "+(tot/MB).toFixed(1)+" MB in total. The limit is 7.5 MB. Please remove or shrink a file.";return}
   const old=btn.textContent;btn.disabled=true;r.textContent=n?"Uploading "+n+" document"+(n>1?"s":"")+"… please wait.":"Sending…";
-  try{const fd=new FormData(f);const x=zs.length?await fetch("/",{method:"POST",body:fd}):await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(fd).toString()});
-   if(!x.ok)throw 0;f.reset();zs.forEach(z=>{z.classList.remove("bad");z.querySelector(".err").textContent=""});r.className="res note ok";r.textContent="✅ Thank you! Your form"+(n?" and "+n+" attached document"+(n>1?"s":""):"")+" "+(n?"have":"has")+" been sent to the school office."}
-  catch(_){r.innerHTML="⚠️ Could not send. Please check your connection and try again, or email <a class='tel' href='mailto:kksecschool@gmail.com'>kksecschool@gmail.com</a> or call +260 975 579 840."}
+  try{const fd=new FormData(f);
+   const hp=f.querySelector("[name=bot-field]");
+   if(hp&&hp.value){f.reset();r.textContent="✅ Thank you!";btn.disabled=false;btn.textContent=old;return}
+   if(FORM_BACKEND=="formsubmit"){
+    fd.delete("bot-field");fd.delete("form-name");
+    fd.append("_subject","KK STEM School website: "+f.getAttribute("name")+" form");fd.append("_captcha","false");fd.append("_template","table");fd.append("_honey","");
+    await fetch("https://formsubmit.co/"+FORM_EMAIL,{method:"POST",mode:"no-cors",body:fd});
+   }else{
+    const url=location.protocol.startsWith("http")?location.pathname:"/";
+    const x=zs.length?await fetch(url,{method:"POST",body:fd}):await fetch(url,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(fd).toString()});
+    if(!x.ok){const er=new Error("HTTP "+x.status);er.status=x.status;throw er}
+   }
+   f.reset();zs.forEach(z=>{z.classList.remove("bad");z.querySelector(".err").textContent=""});r.className="res note ok";r.textContent="✅ Thank you! Your form"+(n?" and "+n+" attached document"+(n>1?"s":""):"")+" "+(n?"have":"has")+" been sent to the school office."}
+  catch(er){console.error("Form submit failed:",er);const st=er.status,why=location.protocol=="file:"&&FORM_BACKEND!="formsubmit"?"This page was opened as a local file. Forms only work on the published website.":st==404?"The form is not registered on this site yet (error 404).":st==405||st==501?"This host does not process forms (error "+st+").":st==413?"The attached files are too large for the server (error 413). Please attach smaller files.":st?"The server rejected the form (error "+st+").":"No response from the server. Please check your internet connection and try again.";
+   r.innerHTML="⚠️ Could not send. "+why+" You can also email <a class='tel' href='mailto:kksecschool@gmail.com'>kksecschool@gmail.com</a> or call +260 975 579 840."}
   btn.disabled=false;btn.textContent=old}});
 // ---- Documents library ----
 // To publish a document: put the file in a folder named "documents" in your GitHub repository,
