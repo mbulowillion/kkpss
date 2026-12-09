@@ -10,3 +10,12 @@ PARENTS     Open portal-admin.html in your browser (teachers only). Add each lea
             The sample learner is DEMO001 with code DEMO-2027. Remove it before real use.
 PHOTOS      Put staff photos in images/staff/ and news pictures in images/news/, then write the file name in the data file.
 Tip: keep a copy of the whole folder on a flash disk. Never share the access codes in public groups.
+
+RESULTS SYSTEM (results-system.html, staff only)
+  1. Open results-system.html. First time: sign in as Admin and create a PIN.
+  2. Setup: check classes, subjects, grading scales, CA weight, headteacher name, next term date.
+  3. Students: add learners or import a CSV. Register their subjects.
+  4. Marks: choose class and subject, type CA and exam marks (ABS = absent, EXC = excused).
+  5. Broadsheet, Analytics, Report cards: view, print or save as PDF.
+  6. Publish: sends results to the Parent Portal. Download parents-data.js (put it in the data folder) and the access codes.
+  7. Backup: download a backup often. The system stores data in the browser of the computer you use.
