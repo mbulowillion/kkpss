@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Exam Results | Kenneth Kaunda Provincial STEM School</title>
+<meta name="description" content="School examination results summaries and how parents can check their child’s results.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎓%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem("kkth");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<div class="pgh"><h1>Exam results</h1><p>School-wide results summaries. Parents can see their own child’s results in the Parent Portal.</p></div>
+<main class="wrap"><div class="panel"><h3>🔐 Check your child’s results</h3><p>Sign in to the Parent Portal with your learner ID and access code from the school.</p><a class="pb" style="text-decoration:none;display:inline-block" href="portal.html">Open Parent Portal</a></div>
+<div class="tabs" id="yt"></div><div id="rb"></div>
+<div class="panel"><h3>📝 National results</h3><p>Official national examination information is on the Examinations Council of Zambia website.</p><a class="tel" target="_blank" rel="noopener" href="https://www.exams-council.org.zm/">Visit ECZ →</a></div></main>
+<script src="layout.js"></script><script src="data/results-data.js"></script>
+<script>
+const R=window.RESULTS_DATA||[];
+if(!R.length){$("#yt").remove();$("#rb").innerHTML='<div class="panel"><p>🏆 School results summaries will be published here after each examination.</p></div>'}
+else tabs($("#yt"),[...new Set(R.map(r=>String(r.year)))],y=>{$("#rb").innerHTML=R.filter(r=>String(r.year)==y).map(r=>`<div class="panel"><h3>${esc(r.exam)} (${esc(r.year)})</h3><p>${esc(r.summary||"")}</p><div class="grid">${(r.stats||[]).map(s=>`<div class="stat"><b>${esc(s[1])}</b>${esc(s[0])}</div>`).join("")}</div>${(r.highlights||[]).length?`<ul>${r.highlights.map(h=>`<li>${esc(h)}</li>`).join("")}</ul>`:""}</div>`).join("")});
+</script>
+</body>
+</html>

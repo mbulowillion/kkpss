@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Our Staff | Kenneth Kaunda Provincial STEM School</title>
+<meta name="description" content="Meet the leadership, heads of department and support staff of Kenneth Kaunda Provincial STEM School.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎓%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem("kkth");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<div class="pgh"><h1>Our staff</h1><p>About 65 teachers and support staff serve our 1,067 learners.</p></div>
+<main class="wrap"><input id="q" type="search" placeholder="🔍 Search by name, role or subject…" style="width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;margin-bottom:12px">
+<div class="tabs" id="dt"></div><div class="grid" id="sb"></div><p class="note" id="sn"></p></main>
+<script src="layout.js"></script><script src="data/staff-data.js"></script>
+<script>
+const S=window.STAFF_DATA||[];let dep="All";
+function show(){const q=$("#q").value.trim().toLowerCase();
+ const a=S.filter(p=>(dep=="All"||p.dept==dep)&&(!q||[p.name,p.role,p.subjects,p.dept].join(" ").toLowerCase().includes(q)));
+ $("#sb").innerHTML=a.map(p=>{const ini=(p.name||"").split(" ").map(x=>x[0]).join("").slice(0,2).toUpperCase()||"👤";
+  return `<div class="card"><div class="av">${p.photo?`<img src="${esc(p.photo)}" alt="${esc(p.name)}">`:ini}</div><h3>${p.name?esc(p.name):"Name coming soon"}</h3><span class="chip">${esc(p.dept)}</span><p><b>${esc(p.role)}</b></p>${p.subjects?`<p>${esc(p.subjects)}</p>`:""}${p.phone?`<p><a class="tel" href="tel:${esc(p.phone)}">📞 ${esc(p.phone)}</a></p>`:""}${p.email?`<p><a class="tel" href="mailto:${esc(p.email)}">✉️ ${esc(p.email)}</a></p>`:""}</div>`}).join("")||'<div class="card"><p>No staff match your search.</p></div>';
+ $("#sn").textContent=a.length+" shown"}
+tabs($("#dt"),["All",...new Set(S.map(p=>p.dept))],n=>{dep=n;show()});$("#q").oninput=show;
+</script>
+</body>
+</html>

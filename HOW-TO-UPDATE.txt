@@ -1,0 +1,12 @@
+KENNETH KAUNDA PROVINCIAL STEM SCHOOL WEBSITE: HOW TO UPDATE
+=============================================================
+Upload the WHOLE folder (all files and the data and images folders) to Netlify or GitHub.
+
+NEWS        Open news-editor.html in your browser, add stories, download news-data.js, put it in the data folder.
+STAFF       Open data/staff-data.js in Notepad or VS Code. Type the names inside the quotes. Save and upload.
+RESULTS     Open data/results-data.js and follow the example inside it. Save and upload.
+PARENTS     Open portal-admin.html in your browser (teachers only). Add each learner, give the access code to the
+            parent, download parents-data.js, put it in the data folder.
+            The sample learner is DEMO001 with code DEMO-2027. Remove it before real use.
+PHOTOS      Put staff photos in images/staff/ and news pictures in images/news/, then write the file name in the data file.
+Tip: keep a copy of the whole folder on a flash disk. Never share the access codes in public groups.

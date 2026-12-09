@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Parent Portal | Kenneth Kaunda Provincial STEM School</title>
+<meta name="description" content="Secure Parent Portal for Kenneth Kaunda Provincial STEM School.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎓%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem("kkth");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<div class="pgh"><h1>🔐 Parent Portal</h1><p>See your child’s results and school notices.</p></div>
+<main class="wrap"><div id="lg" class="panel"><h3>Sign in</h3>
+<form class="f" id="lf" autocomplete="off"><label>Learner ID<input id="id" required></label><label>Access code<input id="ac" type="password" required></label><button class="pb">Sign in</button><p class="err" id="er"></p></form>
+<p class="note">Your Learner ID and access code are given by the school office. Do not share them. Results are locked and can only be opened with the correct code.</p></div>
+<div id="dash" hidden></div></main>
+<script src="layout.js"></script><script src="crypto-util.js"></script><script src="data/parents-data.js"></script>
+<script>
+let fails=0;const LK="kklock";
+const locked=()=>{try{return +localStorage.getItem(LK)>Date.now()}catch(e){return false}};
+$("#lf").onsubmit=async e=>{e.preventDefault();const er=$("#er");er.textContent="";
+ if(locked()){er.textContent="Too many wrong tries. Please wait 5 minutes.";return}
+ const b=e.target.querySelector("button");b.disabled=true;b.textContent="Checking…";
+ try{const d=await KC.open($("#id").value,$("#ac").value,window.PARENTS_DATA);fails=0;draw(d)}
+ catch(x){fails++;er.textContent="Wrong learner ID or access code. Please check and try again.";if(fails>=5){try{localStorage.setItem(LK,Date.now()+3e5)}catch(e){}fails=0}}
+ b.disabled=false;b.textContent="Sign in"};
+function draw(d){$("#lg").hidden=true;const D=$("#dash");D.hidden=false;
+ D.innerHTML=`<div class="panel"><h3>${esc(d.name)}</h3><p>Class: ${esc(d.cls||"")} ${d.guardian?"· Parent/guardian: "+esc(d.guardian):""}</p>${d.notice?`<p>📢 ${esc(d.notice)}</p>`:""}<p class="noprint"><button class="pb s" onclick="print()">🖨️ Print</button> <button class="pb s" id="so">Sign out</button></p></div>`+(d.exams||[]).map(x=>`<div class="panel"><h3>${esc(x.title)}</h3><div class="rrow hd"><span>Subject</span><span>Score</span><span>Grade</span><span>Comment</span></div>${x.rows.map(r=>`<div class="rrow"><span>${esc(r[0])}</span><span>${esc(r[1])}</span><span>${esc(r[2])}</span><span>${esc(r[3])}</span></div>`).join("")}</div>`).join("")||'<div class="panel"><p>No results have been added yet.</p></div>';
+ $("#so").onclick=()=>{D.innerHTML="";D.hidden=true;$("#lg").hidden=false;$("#lf").reset()}}
+</script>
+</body>
+</html>

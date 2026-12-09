@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Parent Portal Admin | KKPSS</title><link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem("kkth");if(t)document.documentElement.dataset.theme=t}catch(e){}</script></head>
+<body><div class="pgh"><h1>🔐 Parent Portal admin</h1><p>For teachers and the school office only. Add learners’ results and make access codes.</p></div>
+<main class="wrap">
+<div class="panel"><b>How to use</b><ol>
+<li>Type the learner’s ID. Click <b>Make access code</b>. Write the code down and give it only to the parent or guardian. <b>The code cannot be recovered later.</b></li>
+<li>Fill in the learner’s details and results (format below). Click <b>Lock and add learner</b>.</li>
+<li>Repeat for every learner. Then click <b>Download parents-data.js</b> and put the file in the <b>data</b> folder of the website, replacing the old one.</li>
+<li>To change a learner later, type the ID and code, click <b>Load existing record</b>, edit, and lock it again.</li></ol>
+<p class="note"><b>Results format.</b> A line starting with # is the exam name. Each next line is: Subject | Score | Grade | Comment. A line starting with notice: shows a message to the parent.</p>
+<pre style="background:var(--soft);padding:10px;border-radius:8px;overflow:auto"># Term 1 2027 exams
+Mathematics | 78 | A | Very good work
+English | 65 | B | Read more
+notice: Next term opens on 12 January.</pre></div>
+<div class="panel"><form class="f" id="pf" style="max-width:none">
+<label>Learner ID<input id="id" required></label>
+<label>Access code<input id="ac" required></label>
+<div><button type="button" class="pb s" id="gen">Make access code</button> <button type="button" class="pb s" id="ld">Load existing record</button></div>
+<label>Learner’s name<input id="nm" required></label><label>Class<input id="cl"></label><label>Parent/guardian name<input id="gd"></label>
+<label>Results and notice<textarea id="rs" rows="9"></textarea></label>
+<div><button class="pb">🔒 Lock and add learner</button></div><p id="m" class="ok"></p><p class="err" id="e"></p></form></div>
+<div class="panel"><h3>Records in this file: <span id="n">0</span></h3><p class="note">Names are locked, so only learner IDs added in this session are listed.</p><div id="L"></div>
+<p><button class="pb" id="dl">⬇ Download parents-data.js</button></p>
+<form class="f" id="rf" style="max-width:none;margin-top:12px"><label>Remove a learner (type the ID)<input id="rid"></label><button class="pb s">Remove learner</button></form></div>
+</main>
+<script src="crypto-util.js"></script><script src="data/parents-data.js"></script>
+<script>
+const $=s=>document.querySelector(s);let R=(window.PARENTS_DATA||[]).slice(),seen=[];
+const cnt=()=>{$("#n").textContent=R.length;$("#L").innerHTML=seen.map(x=>`<div class="rrow" style="grid-template-columns:1fr">✅ ${x}</div>`).join("")};
+$("#gen").onclick=()=>{$("#ac").value=KC.newCode();$("#m").textContent="Write this code down and give it to the parent. It cannot be recovered."};
+$("#ld").onclick=async()=>{$("#e").textContent="";try{const d=await KC.open($("#id").value,$("#ac").value,R);$("#nm").value=d.name||"";$("#cl").value=d.cls||"";$("#gd").value=d.guardian||"";$("#rs").value=KC.stringify(d);$("#m").textContent="Record loaded. Edit and lock it again."}catch(x){$("#e").textContent="Could not open: wrong ID or code."}};
+$("#pf").onsubmit=async e=>{e.preventDefault();$("#e").textContent="";const id=$("#id").value.trim(),code=$("#ac").value;
+ if(KC.normCode(code).length<8){$("#e").textContent="Use a code of at least 8 letters or numbers. Click Make access code.";return}
+ const p=KC.parse($("#rs").value);const o={name:$("#nm").value.trim(),cls:$("#cl").value.trim(),guardian:$("#gd").value.trim(),notice:p.notice,exams:p.exams};
+ const rec=await KC.seal(id,code,o);R=R.filter(x=>x.k!==rec.k);R.push(rec);seen=seen.filter(x=>x!=id);seen.push(id);cnt();$("#m").textContent="🔒 Added "+o.name+". Remember to download the file.";$("#pf").reset()};
+$("#rf").onsubmit=async e=>{e.preventDefault();const h=await KC.hashId($("#rid").value);const b=R.length;R=R.filter(x=>x.k!==h);seen=seen.filter(x=>x.toLowerCase()!=$("#rid").value.trim().toLowerCase());cnt();$("#m").textContent=b>R.length?"Removed.":"No such learner."};
+$("#dl").onclick=()=>{const t="/* Encrypted learner records. Created with portal-admin.html. Do not edit by hand. */\nwindow.PARENTS_DATA="+JSON.stringify(R,null,1)+";\n";const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/javascript"}));a.download="parents-data.js";a.click()};
+cnt();
+</script></body></html>

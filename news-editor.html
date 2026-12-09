@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>News Editor | KKPSS</title><link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem("kkth");if(t)document.documentElement.dataset.theme=t}catch(e){}</script></head>
+<body><div class="pgh"><h1>📰 News editor</h1><p>For school staff. Add or edit stories, then download the new file and upload it to the website.</p></div>
+<main class="wrap">
+<div class="panel"><b>How to use</b><ol><li>Fill in the form and click <b>Save story</b>. Do this for each story.</li><li>Click <b>Download news-data.js</b>.</li><li>Put the downloaded file in the <b>data</b> folder of the website, replacing the old one (on GitHub: Add file → Upload files; on Netlify: drag the whole folder again).</li></ol></div>
+<div class="panel"><form class="f" id="nf" style="max-width:none">
+<label>Title<input id="t" required></label>
+<label>Date<input id="d" type="date" required></label>
+<label>Category<select id="c"><option>Announcements</option><option>Academics</option><option>Facilities</option><option>Events</option><option>Sports</option><option>Achievements</option></select></label>
+<label>Short summary (one or two sentences)<input id="s" required></label>
+<label>Full story (leave a blank line between paragraphs)<textarea id="b" rows="6"></textarea></label>
+<label>Picture file name (optional, e.g. images/news/sports.jpg)<input id="i"></label>
+<div><button class="pb">Save story</button> <button type="button" class="pb s" id="cl">Clear</button></div><p class="ok" id="m"></p></form></div>
+<div class="panel"><h3>Stories on the website</h3><div id="L"></div><p style="margin-top:12px"><button class="pb" id="dl">⬇ Download news-data.js</button></p></div>
+</main>
+<script src="data/news-data.js"></script>
+<script>
+const $=s=>document.querySelector(s);const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let L=(window.NEWS_DATA||[]).slice(),ed=null;$("#d").valueAsDate=new Date();
+const slug=(t,d)=>(t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"story")+"-"+d;
+function list(){L.sort((a,b)=>b.date.localeCompare(a.date));$("#L").innerHTML=L.map((n,i)=>`<div class="rrow" style="grid-template-columns:1fr auto auto"><span>${esc(n.date)} · ${esc(n.title)}</span><button class="pb s" data-e="${i}">Edit</button><button class="pb s" data-x="${i}">Delete</button></div>`).join("")||"<p>No stories yet.</p>"}
+$("#L").onclick=e=>{const x=e.target.dataset;if(x.x!==undefined&&confirm("Delete this story?")){L.splice(+x.x,1);list()}
+ if(x.e!==undefined){const n=L[+x.e];ed=+x.e;$("#t").value=n.title;$("#d").value=n.date;$("#c").value=n.category;$("#s").value=n.summary;$("#b").value=n.body||"";$("#i").value=n.image||"";$("#m").textContent="Editing: change the text and click Save story.";scrollTo(0,0)}};
+$("#nf").onsubmit=e=>{e.preventDefault();const n={id:ed!==null?L[ed].id:slug($("#t").value,$("#d").value),date:$("#d").value,category:$("#c").value,title:$("#t").value.trim(),summary:$("#s").value.trim(),body:$("#b").value.trim()};if($("#i").value.trim())n.image=$("#i").value.trim();
+ if(ed!==null)L[ed]=n;else L.push(n);ed=null;list();$("#nf").reset();$("#d").valueAsDate=new Date();$("#m").textContent="✅ Saved. Remember to download the file."};
+$("#cl").onclick=()=>{ed=null;$("#nf").reset();$("#d").valueAsDate=new Date();$("#m").textContent=""};
+$("#dl").onclick=()=>{const t='/* NEWS: made with news-editor.html. Replace the old data/news-data.js with this file. */\nwindow.NEWS_DATA='+JSON.stringify(L,null,1)+';\n';const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/javascript"}));a.download="news-data.js";a.click()};
+list();
+</script></body></html>
