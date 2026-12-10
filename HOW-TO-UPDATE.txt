@@ -19,3 +19,11 @@ RESULTS SYSTEM (results-system.html, staff only)
   5. Broadsheet, Analytics, Report cards: view, print or save as PDF.
   6. Publish: sends results to the Parent Portal. Download parents-data.js (put it in the data folder) and the access codes.
   7. Backup: download a backup often. The system stores data in the browser of the computer you use.
+
+LEARNERS AND CLASSES (Results System)
+  Students tab > "Import learners from a CSV file". You can use the school's learner export (gvActivePupils.csv) or learners-import-PRIVATE.csv.
+  Classes such as FORM1AS1 become "Form 1 AS 1" and each learner gets the subjects of their class.
+  Learners already in the system are updated (class, date of birth). Their marks stay.
+  Never upload the learner files to GitHub. The website folder must contain no learner list.
+  Marks: three assessments per subject: Test 1, Mid-term test, End-of-term test (weights in Setup).
+STAFF PAGE: data/staff-data.js lists teachers' names only. No phone numbers or ID numbers are published.

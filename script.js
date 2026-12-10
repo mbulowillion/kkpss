@@ -114,5 +114,12 @@ tabs($("#ltabs"),LV.map(l=>l[0]+" · "+l[2]),n=>{const l=LV.find(x=>n.startsWith
  else if(b>0){$("#cdn").textContent=b+" day"+(b>1?"s":"");$("#cdt").textContent="until the school opens"}
  else{$("#cdn").textContent="Welcome";$("#cdt").textContent="Check news for the next dates"}})();
 document.querySelectorAll("#levels>div,#alevel").forEach(s=>{s.classList.add("rv");io.observe(s)});
+
+(function(){const PS=window.PATHWAY_SUBJECTS||{};let lv=Object.keys(PS)[0],pw="";
+function draw(){const subs=(PS[lv]||{})[pw]||[];$("#pb").innerHTML=subs.map(s=>`<div><b>${s}</b></div>`).join("")||"<div>No subjects listed.</div>"}
+function pws(){const names=Object.keys(PS[lv]||{});tabs($("#pp"),names,n=>{pw=n;draw()})}
+if(!lv)return;tabs($("#pl"),Object.keys(PS),n=>{lv=n;pws()});
+})();
+document.querySelectorAll("#levels>div").forEach(s=>{s.classList.add("rv");io.observe(s)});
 $("#yr").textContent=new Date().getFullYear();
 $("#theme").onclick=()=>{const r=document.documentElement;const d=getComputedStyle(r).colorScheme==="dark";r.dataset.theme=d?"light":"dark";try{localStorage.setItem("kkth",r.dataset.theme)}catch(e){}};
