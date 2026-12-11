@@ -27,3 +27,11 @@ LEARNERS AND CLASSES (Results System)
   Never upload the learner files to GitHub. The website folder must contain no learner list.
   Marks: three assessments per subject: Test 1, Mid-term test, End-of-term test (weights in Setup).
 STAFF PAGE: data/staff-data.js lists teachers' names only. No phone numbers or ID numbers are published.
+
+ENTERING RESULTS PER CLASS (Results System > Marks)
+  1. Choose the class (grouped by Form 1, Form 2, Grade 10 ...), for example Form 1 AS 1.
+  2. Click a subject button (it shows how many learners already have final marks, e.g. English 12/44), then type Test 1, Mid-term and End-of-term marks.
+  3. Marks save automatically on every key press. Open Report cards, click View to see a card on screen, or Print to print or save as PDF.
+  CBC classes: Form 1 and Form 2 AS1, AS2 = Mathematics II, English, ICT, Agricultural Science, Physics, Chemistry.
+               Form 1 and Form 2 DT = ... Design and Technology instead of Agricultural Science.
+               Form 1 and Form 2 NS = ... Biology instead of Agricultural Science.
