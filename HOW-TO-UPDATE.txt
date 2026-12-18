@@ -49,3 +49,10 @@ CLASSES (CBC): Form 1, Form 2 and Form 3, each with AS 1, AS 2, DT and NS.
 CBC AND OBC: CBC classes are Form 1 to Form 4 (AS 1, AS 2, DT, NS). OBC classes are Grade 10 to Grade 12.
   Both use the same 1 to 9 grading scale and Best-6 aggregate. In Setup > Classes you can change a class's curriculum (CBC or OBC).
   Year-end promotion moves Form 3 to Form 4, Form 2 to Form 3 and Form 1 to Form 2 with the same stream.
+
+OBC CLASSES (Grade 10 to 12)
+  Compulsory: Mathematics (Ordinary), English, Civic Education, Biology.
+  Optional: Science, Chemistry, Physics, Ichibemba, Agricultural Science, Religious Education, Computer Science,
+            Design and Technology, Principles of Accounts, Commerce, Geography, Additional Mathematics.
+  Pupils > choose the class > "Subject registration": tick each learner's optional subjects (or tick the column heading for the whole class).
+  Submit Results shows the compulsory subjects and any optional subject that at least one learner in the class takes.
