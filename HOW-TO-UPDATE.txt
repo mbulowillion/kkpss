@@ -45,3 +45,7 @@ CLASSES (CBC): Form 1, Form 2 and Form 3, each with AS 1, AS 2, DT and NS.
   Optional: Agricultural Science (AS classes), Design and Technology (DT classes), Biology (NS classes).
   Submit Results: click the class, click the subject, choose the assessment and click "Load learners and scores".
   Year-end: Pupils > "Promote Form 1 and Form 2 learners" moves Form 2 to Form 3 and Form 1 to Form 2 with the same stream.
+
+CBC AND OBC: CBC classes are Form 1 to Form 4 (AS 1, AS 2, DT, NS). OBC classes are Grade 10 to Grade 12.
+  Both use the same 1 to 9 grading scale and Best-6 aggregate. In Setup > Classes you can change a class's curriculum (CBC or OBC).
+  Year-end promotion moves Form 3 to Form 4, Form 2 to Form 3 and Form 1 to Form 2 with the same stream.

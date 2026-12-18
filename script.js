@@ -118,7 +118,7 @@ document.querySelectorAll("#levels>div,#alevel").forEach(s=>{s.classList.add("rv
 (function(){const PS=window.PATHWAY_SUBJECTS||{};let lv=Object.keys(PS)[0],pw="";
 function draw(){const subs=(PS[lv]||{})[pw]||[];$("#pb").innerHTML=subs.map(s=>`<div><b>${s}</b></div>`).join("")||"<div>No subjects listed.</div>"}
 function pws(){const names=Object.keys(PS[lv]||{});tabs($("#pp"),names,n=>{pw=n;draw()})}
-if(!lv)return;tabs($("#pl"),Object.keys(PS),n=>{lv=n;pws()});
+if(!lv)return;tabs($("#pl"),Object.keys(PS).map(k=>k+(k.startsWith("Form")?" · CBC":" · OBC")),n=>{lv=n.split(" · ")[0];pws()});
 })();
 document.querySelectorAll("#levels>div").forEach(s=>{s.classList.add("rv");io.observe(s)});
 $("#yr").textContent=new Date().getFullYear();
