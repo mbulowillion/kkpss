@@ -35,3 +35,7 @@ ENTERING RESULTS PER CLASS (Results System > Marks)
   CBC classes: Form 1 and Form 2 AS1, AS2 = Mathematics II, English, ICT, Agricultural Science, Physics, Chemistry.
                Form 1 and Form 2 DT = ... Design and Technology instead of Agricultural Science.
                Form 1 and Form 2 NS = ... Biology instead of Agricultural Science.
+
+NEW LAYOUT (Results System): left menu with Dashboard, Classes & Setup, Pupils, Submit Results, Report Cards, Broadsheet, Analytics, Publish, Backup.
+  Submit Results: choose Year, Term, Class, Subject, Assessment (Test 1, Mid-term test, End of term test), Enrollment status, then click "Load learners and scores".
+  Report Cards: choose Year, Term, Class (you can type to search) and click "View report cards".
