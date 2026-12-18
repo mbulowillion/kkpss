@@ -56,3 +56,7 @@ OBC CLASSES (Grade 10 to 12)
             Design and Technology, Principles of Accounts, Commerce, Geography, Additional Mathematics.
   Pupils > choose the class > "Subject registration": tick each learner's optional subjects (or tick the column heading for the whole class).
   Submit Results shows the compulsory subjects and any optional subject that at least one learner in the class takes.
+
+SUBMIT RESULTS (latest): choose Year, Term, Class and Subject from the drop-down lists, then the assessment, then "Load learners and scores".
+  Subject lists: CBC classes show the 6 compulsory subjects and their one optional subject. OBC classes show the 4 compulsory and all 12 optional subjects.
+  For an optional subject, use "Choose learners who take this subject" under the table to pick the learners.
