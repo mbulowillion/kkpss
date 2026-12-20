@@ -116,7 +116,7 @@ tabs($("#ltabs"),LV.map(l=>l[0]+" · "+l[2]),n=>{const l=LV.find(x=>n.startsWith
 document.querySelectorAll("#levels>div,#alevel").forEach(s=>{s.classList.add("rv");io.observe(s)});
 
 (function(){const PS=window.PATHWAY_SUBJECTS||{};let lv=Object.keys(PS)[0],pw="";
-const CN={OBC:"OBC compulsory subjects: Mathematics (Ordinary), English, Civic Education, Biology. The others are optional.",CBC:"CBC compulsory subjects: Mathematics II, English, Civic Education, ICT, Physics, Chemistry. The remaining subject is the optional one for the pathway."};
+const CN={OBC:"In OBC classes Mathematics (Ordinary), English, Civic Education and Biology are compulsory. The other subjects depend on the pathway.",CBC:"CBC compulsory subjects: Mathematics II, English, Civic Education, ICT, Physics, Chemistry. The remaining subject is the optional one for the pathway."};
 function draw(){const subs=(PS[lv]||{})[pw]||[];$("#pn").textContent=CN[lv.startsWith("Form")?"CBC":"OBC"];$("#pb").innerHTML=subs.map(s=>`<div><b>${s}</b></div>`).join("")||"<div>No subjects listed.</div>"}
 function pws(){const names=Object.keys(PS[lv]||{});tabs($("#pp"),names,n=>{pw=n;draw()})}
 if(!lv)return;tabs($("#pl"),Object.keys(PS).map(k=>k+(k.startsWith("Form")?" · CBC":" · OBC")),n=>{lv=n.split(" · ")[0];pws()});

@@ -60,3 +60,13 @@ OBC CLASSES (Grade 10 to 12)
 SUBMIT RESULTS (latest): choose Year, Term, Class and Subject from the drop-down lists, then the assessment, then "Load learners and scores".
   Subject lists: CBC classes show the 6 compulsory subjects and their one optional subject. OBC classes show the 4 compulsory and all 12 optional subjects.
   For an optional subject, use "Choose learners who take this subject" under the table to pick the learners.
+
+SUBJECTS PER CLASS (final rules, in results-system.js)
+  CBC Form 1-4: AS 1, AS 2 / NS / DT = Mathematics II, English, ICT, Physics, Chemistry, Civic Education + Agricultural Science / Biology / Design and Technology.
+  OBC Grade 10-12 (all with Mathematics (Ordinary), English, Civic Education, Biology, Ichibemba):
+    AS 1, AS 2: Science, Agricultural Science, Geography (optional, tick learners who take it)
+    BS: Science, Principles of Accounts, Commerce
+    DT: Science, Design and Technology, Computer Science
+    NS: Chemistry, Physics, Additional Mathematics
+    SS: Science, Religious Education, Geography
+  To change a rule, edit the lists named CBC_BASE and OBC_RULES near the top of results-system.js.
