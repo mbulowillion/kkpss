@@ -64,7 +64,7 @@ $("#menu").onclick=()=>$("#nav").classList.toggle("open");
 $("#nav").onclick=e=>{if(e.target.tagName=="A")$("#nav").classList.remove("open")};
 document.querySelectorAll("#resources,#mission,#admissions,#life>div,#news,#faq>div").forEach(s=>{s.classList.add("rv");io.observe(s)});
 
-const SL=[["hero","Kenneth Kaunda Provincial STEM School","Chinsali, Muchinga Province · Learning for service"],["lab1","A functional computer laboratory with Starlink internet","ICT and Computer Science for every learner"],["c1","First A-level students enrol next year","Apply online today"],["c3","Natural Sciences, Agricultural Science, Design & Technology","Our career pathways"]];
+const SL=[["hero","Mbulo Willion","Chinsali, Muchinga Province · Learning for service"],["lab1","A functional computer laboratory with Starlink internet","ICT and Computer Science for every learner"],["c1","First A-level students enrol next year","Apply online today"],["c3","Natural Sciences, Agricultural Science, Design & Technology","Our career pathways"]];
 let si=0,st;
 $("#slides").innerHTML=SL.map(s=>`<div class="sl" style="background-image:url(${IMG[s[0]]})"></div>`).join("");
 $("#dots").innerHTML=SL.map((_,i)=>`<i data-i="${i}"></i>`).join("");
