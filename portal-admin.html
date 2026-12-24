@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Parent Portal Admin | Mbulo Willion</title><link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="images/icon-192.png">
 <script>try{var t=localStorage.getItem("kkth");if(t)document.documentElement.dataset.theme=t}catch(e){}</script></head>
-<body><div class="pgh"><h1>🔐 Parent Portal admin</h1><p>For teachers and the school office only. Add learners’ results and make access codes.</p></div>
+<body data-fx="lite"><div class="pgh"><h1>🔐 Parent Portal admin</h1><p>For teachers and the school office only. Add learners’ results and make access codes.</p></div>
 <main class="wrap">
 <div class="panel"><b>How to use</b><ol>
 <li>Type the learner’s ID. Click <b>Make access code</b>. Write the code down and give it only to the parent or guardian. <b>The code cannot be recovered later.</b></li>
@@ -38,4 +40,5 @@ $("#pf").onsubmit=async e=>{e.preventDefault();$("#e").textContent="";const id=$
 $("#rf").onsubmit=async e=>{e.preventDefault();const h=await KC.hashId($("#rid").value);const b=R.length;R=R.filter(x=>x.k!==h);seen=seen.filter(x=>x.toLowerCase()!=$("#rid").value.trim().toLowerCase());cnt();$("#m").textContent=b>R.length?"Removed.":"No such learner."};
 $("#dl").onclick=()=>{const t="/* Encrypted learner records. Created with portal-admin.html. Do not edit by hand. */\nwindow.PARENTS_DATA="+JSON.stringify(R,null,1)+";\n";const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/javascript"}));a.download="parents-data.js";a.click()};
 cnt();
-</script></body></html>
+</script><script src="effects.js" defer></script>
+</body></html>

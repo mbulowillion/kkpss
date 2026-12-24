@@ -70,3 +70,11 @@ SUBJECTS PER CLASS (final rules, in results-system.js)
     NS: Chemistry, Physics, Additional Mathematics
     SS: Science, Religious Education, Geography
   To change a rule, edit the lists named CBC_BASE and OBC_RULES near the top of results-system.js.
+
+NEW LOOK AND FEATURES (version 13)
+  Animated hero photos, moving waves, floating science icons, photo banners, a sliding photo strip, animated page headers,
+  scroll progress bar, cards that fade in, a WhatsApp chat button, a bottom bar on phones (Home, Apply, Call, Parents),
+  and "Install app" (the site can be saved on a phone like an app and opens offline).
+  All the effects are in effects.js and the end of style.css. Animations switch off for visitors who ask their phone for reduced motion.
+  If an update does not show for you, press Ctrl+Shift+R, or change the number in sw.js (for example mw-v1 to mw-v2) and upload it.
+  To change the WhatsApp number, edit the number in effects.js (search for 260975579840).

@@ -1,0 +1,38 @@
+{
+ "name": "Mbulo Willion",
+ "short_name": "Mbulo Willion",
+ "description": "School website, news, results and parent portal",
+ "start_url": "index.html",
+ "scope": ".",
+ "display": "standalone",
+ "background_color": "#0a0a0d",
+ "theme_color": "#14532d",
+ "icons": [
+  {
+   "src": "images/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "images/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Parent login",
+   "url": "portal.html"
+  },
+  {
+   "name": "News",
+   "url": "news.html"
+  },
+  {
+   "name": "Staff",
+   "url": "staff.html"
+  }
+ ]
+}

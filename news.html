@@ -7,6 +7,8 @@
 <meta name="description" content="Latest news and announcements from Mbulo Willion.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎓%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="images/icon-192.png">
 <script>try{var t=localStorage.getItem("kkth");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
@@ -24,5 +26,6 @@ function view(){const id=decodeURIComponent(location.hash.slice(1));const a=N.fi
  tabs($("#nt"),["All",...new Set(N.map(n=>n.category))],c=>{cat=c;list()});$("#nq").oninput=e=>{q=e.target.value.trim().toLowerCase();list()}}
 addEventListener("hashchange",view);view();
 </script>
+<script src="effects.js" defer></script>
 </body>
 </html>

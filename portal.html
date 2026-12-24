@@ -7,6 +7,8 @@
 <meta name="description" content="Secure Parent Portal for Mbulo Willion.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎓%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="images/icon-192.png">
 <script>try{var t=localStorage.getItem("kkth");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
@@ -29,5 +31,6 @@ function draw(d){$("#lg").hidden=true;const D=$("#dash");D.hidden=false;
  D.innerHTML=`<div class="panel"><h3>${esc(d.name)}</h3><p>Class: ${esc(d.cls||"")} ${d.guardian?"· Parent/guardian: "+esc(d.guardian):""}</p>${d.notice?`<p>📢 ${esc(d.notice)}</p>`:""}<p class="noprint"><button class="pb s" onclick="print()">🖨️ Print</button> <button class="pb s" id="so">Sign out</button></p></div>`+(d.exams||[]).map(x=>`<div class="panel"><h3>${esc(x.title)}</h3><div class="rrow hd"><span>Subject</span><span>Score</span><span>Grade</span><span>Comment</span></div>${x.rows.map(r=>`<div class="rrow"><span>${esc(r[0])}</span><span>${esc(r[1])}</span><span>${esc(r[2])}</span><span>${esc(r[3])}</span></div>`).join("")}</div>`).join("")||'<div class="panel"><p>No results have been added yet.</p></div>';
  $("#so").onclick=()=>{D.innerHTML="";D.hidden=true;$("#lg").hidden=false;$("#lf").reset()}}
 </script>
+<script src="effects.js" defer></script>
 </body>
 </html>

@@ -7,6 +7,8 @@
 <meta name="description" content="School examination results summaries and how parents can check their child’s results.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎓%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="images/icon-192.png">
 <script>try{var t=localStorage.getItem("kkth");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
@@ -20,5 +22,6 @@ const R=window.RESULTS_DATA||[];
 if(!R.length){$("#yt").remove();$("#rb").innerHTML='<div class="panel"><p>🏆 School results summaries will be published here after each examination.</p></div>'}
 else tabs($("#yt"),[...new Set(R.map(r=>String(r.year)))],y=>{$("#rb").innerHTML=R.filter(r=>String(r.year)==y).map(r=>`<div class="panel"><h3>${esc(r.exam)} (${esc(r.year)})</h3><p>${esc(r.summary||"")}</p><div class="grid">${(r.stats||[]).map(s=>`<div class="stat"><b>${esc(s[1])}</b>${esc(s[0])}</div>`).join("")}</div>${(r.highlights||[]).length?`<ul>${r.highlights.map(h=>`<li>${esc(h)}</li>`).join("")}</ul>`:""}</div>`).join("")});
 </script>
+<script src="effects.js" defer></script>
 </body>
 </html>

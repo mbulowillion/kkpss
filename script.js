@@ -26,7 +26,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")lb.style.display="no
 const $=s=>document.querySelector(s);
 function tabs(el,names,fn){el.innerHTML="";names.forEach((n,i)=>{const b=document.createElement("button");b.className="tab";b.textContent=n;b.setAttribute("aria-selected",i==0);b.onclick=()=>{[...el.children].forEach(c=>c.setAttribute("aria-selected",c===b));fn(n)};el.appendChild(b)});fn(names[0])}
 tabs($("#ftabs"),["All",...new Set(F.map(f=>f[0]))],n=>{$("#fbody").innerHTML=F.filter(f=>n=="All"||f[0]==n).map(f=>`<div class="card"><span class="ic2">${FI[f[0]]}</span><h3>${f[1]}</h3><span class="chip">${f[0]}</span><p>${f[2]}</p></div>`).join("")});
-document.querySelectorAll("[data-n]").forEach(e=>{const t=+e.dataset.n;let c=0;const s=Math.max(1,Math.ceil(t/50));const i=setInterval(()=>{c=Math.min(t,c+s);e.textContent=c.toLocaleString("en-US");if(c>=t)clearInterval(i)},25)});
+document.querySelectorAll("[data-n]").forEach(e=>{const t=+e.dataset.n;e.textContent="0";const run=()=>{let c=0;const st=Math.max(1,Math.ceil(t/60));const i=setInterval(()=>{c=Math.min(t,c+st);e.textContent=c.toLocaleString("en-US");if(c>=t)clearInterval(i)},22)};if("IntersectionObserver" in window){const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){run();o.disconnect()}},{threshold:.4});o.observe(e)}else run()});
 
 const T={OBC:"OBC · Grades 10–12",CBC:"CBC · Forms 1–4",Both:"OBC & CBC",Pure:"Pure science"};
 const DEP={
