@@ -78,3 +78,11 @@ NEW LOOK AND FEATURES (version 13)
   All the effects are in effects.js and the end of style.css. Animations switch off for visitors who ask their phone for reduced motion.
   If an update does not show for you, press Ctrl+Shift+R, or change the number in sw.js (for example mw-v1 to mw-v2) and upload it.
   To change the WhatsApp number, edit the number in effects.js (search for 260975579840).
+
+REPORT CARDS: ONE MARK SLOT + MOCK EXAMS (version 14)
+  Submit Results > Assessment menu now has: Test 1, Mid-term test, End of term test, Mock exam.
+  Report cards show ONE mark column. Report Cards > "Marks to show" chooses what that column shows:
+    Cumulative / average of the term (default), Mock exam, Test 1 only, Mid-term only, End of term only.
+  Cumulative = Test 1, Mid-term and End of term (and Mock if you give it a weight) combined using the weights in Setup.
+  Mock exam weight starts at 0, so mocks do not change the term average until you set a weight in Setup.
+  Choosing "Mock exam" prints a "Mock Examination Report". Publishing to the Parent Portal sends the term result and, if mock marks exist, a separate Mock exam result.
